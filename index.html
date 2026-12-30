@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080405" />
+  <title>Nexus Bank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite" aria-label="Abrindo Nexus Bank">
+      <div class="loader-aura"></div>
+      <div class="loader-ring"></div>
+      <div class="loader-n">N</div>
+      <span class="loader-text">NEXUS BANK</span>
+      <span class="loader-caption">SEU PRÓXIMO NÍVEL FINANCEIRO</span>
+      <div class="loader-progress"><span></span></div>
+    </div>
+
+    <section id="login-screen" class="screen active">
+      <video id="login-bg-video" class="login-bg-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
+        <source src="open%20nexus.mp4" type="video/mp4" />
+        <source src="open nexus.mp4" type="video/mp4" />
+      </video>
+      <div class="login-video-overlay"></div>
+      <div class="login-grid"></div>
+      <div class="login-orb orb-1"></div>
+      <div class="login-orb orb-2"></div>
+
+      <div class="login-wrapper">
+        <div class="login-visual" aria-hidden="true">
+          <div class="visual-coin visual-coin-main"><span>N</span></div>
+          <div class="visual-coin visual-coin-small"><span>N</span></div>
+          <div class="visual-orbit"></div>
+        </div>
+        <div class="login-hero">
+          <div class="brand-pill">
+            <span class="pulse-dot"></span>
+            <i class="fa-solid fa-vault"></i>
+            <span>NEXUS BANK</span>
+          </div>
+          <h1>Seu dinheiro em outro nível.</h1>
+          <p class="muted">Explore uma experiência financeira demonstrativa, com dados fictícios e sem operações bancárias reais.</p>
+        </div>
+
+        <div class="login-glass">
+          <div class="login-tabs-pill" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-mode="login" role="tab" aria-selected="true">Entrar</button>
+            <button type="button" class="auth-tab" data-auth-mode="signup" role="tab" aria-selected="false">Criar conta</button>
+          </div>
+
+          <form id="login-form" class="form-stack" novalidate>
+            <div id="signup-fields" class="input-group hidden">
+              <label for="auth-name">Nome completo</label>
+              <div class="input-icon-wrap">
+                <i class="fa-regular fa-user"></i>
+                <input type="text" id="auth-name" placeholder="Ex.: Gustavo Inácio" autocomplete="name" />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="auth-email">E-mail</label>
+              <div class="input-icon-wrap">
+                <i class="fa-regular fa-envelope"></i>
+                <input type="email" id="auth-email" placeholder="seuemail@exemplo.com" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="auth-password">Senha</label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="auth-password" placeholder="Mínimo de 6 caracteres" autocomplete="current-password" minlength="6" required />
+                <button type="button" class="eye-btn" id="toggle-auth-password" aria-label="Mostrar ou ocultar senha">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="signup-confirm-group" class="input-group hidden">
+              <label for="auth-password-confirm">Confirmar senha</label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-shield-halved"></i>
+                <input type="password" id="auth-password-confirm" placeholder="Repita a senha" autocomplete="new-password" minlength="6" />
+              </div>
+            </div>
+
+            <div class="demo-notice">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Não informe senhas, CPF ou dados bancários reais. Este protótipo é demonstrativo para portfólio.</span>
+            </div>
+            <button type="button" id="forgot-password-btn" class="forgot-password-btn">
+              <i class="fa-solid fa-key" aria-hidden="true"></i>
+              <span>Esqueci minha senha</span>
+              <i class="fa-solid fa-arrow-right forgot-password-arrow" aria-hidden="true"></i>
+            </button>
+
+            <button type="submit" id="auth-submit-btn" class="btn-primary btn-glow">
+              <span>Entrar na conta</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <button type="button" id="demo-enter-btn" class="btn-bio">
+              <i class="fa-solid fa-flask"></i>
+              <span>Entrar no modo demonstração local</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP PRINCIPAL -->
+    <section id="app-screen" class="screen">
+      <header class="topbar">
+        <div class="user-meta">
+          <button type="button" class="avatar" aria-label="Abrir meu perfil" onclick="switchTab('tab-profile')">GN</button>
+          <div>
+            <span class="muted small">Olá,</span>
+            <strong id="user-name">Gustavo</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn notification-trigger" id="notifications-btn" title="Notificações" aria-label="Abrir notificações" onclick="openNotifications()">
+            <i class="fa-regular fa-bell"></i>
+            <span id="notification-count" class="notification-count">3</span>
+          </button>
+          <button class="icon-btn" id="toggle-balance-btn" title="Ocultar/mostrar saldo">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+          <button class="icon-btn" id="logout-btn" title="Sair">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </header>
+
+      <main id="tab-home" class="tab-content active">
+        <div class="demo-banner">
+          <i class="fa-solid fa-flask"></i>
+          <span>AMBIENTE DE DEMONSTRAÇÃO <span>• sem operações reais</span></span>
+        </div>
+        <div class="balance-card">
+          <div class="balance-top">
+            <span class="label">Saldo disponível</span>
+            <span class="chip">Ag. 0001 • Cc 48291-0</span>
+          </div>
+          <h2 id="balance-display">R$ 12.450,00</h2>
+          <div class="balance-sub">
+            <span><i class="fa-solid fa-flask"></i> Dados fictícios</span>
+            <button class="link-inline" onclick="switchTab('tab-statement')">Ver extrato</button>
+          </div>
+        </div>
+
+        <section class="monthly-overview card-panel">
+          <div class="section-title">
+            <div>
+              <span class="muted small">RESUMO DO MÊS</span>
+              <h4>Seu fluxo financeiro</h4>
+            </div>
+            <span id="overview-period" class="overview-period"></span>
+          </div>
+          <div class="overview-metrics">
+            <div><span class="muted small">Entradas</span><strong id="monthly-in">R$ 0,00</strong></div>
+            <div><span class="muted small">Saídas</span><strong id="monthly-out">R$ 0,00</strong></div>
+            <div><span class="muted small">Resultado</span><strong id="monthly-net">R$ 0,00</strong></div>
+          </div>
+          <p id="monthly-comparison" class="muted small"></p>
+          <div id="monthly-chart-bars" class="flow-chart" role="img" aria-label="Gráfico demonstrativo de entradas e saídas do mês"></div>
+          <div class="flow-chart-labels"><span>Início do mês</span><span>Hoje</span></div>
+          <div class="chart-legend"><span><i class="legend-in"></i>Entradas</span><span><i class="legend-out"></i>Saídas</span><small>Visual ilustrativo</small></div>
+        </section>
+
+        <div class="quick-actions">
+          <button class="action-btn" onclick="switchTab('tab-pix')">
+            <div class="icon-box"><i class="fa-brands fa-pix"></i></div>
+            <span>Área Pix</span>
+          </button>
+          <button class="action-btn" onclick="switchTab('tab-invest')">
+            <div class="icon-box"><i class="fa-solid fa-chart-line"></i></div>
+            <span>Investir</span>
+          </button>
+          <button class="action-btn" onclick="switchTab('tab-cards')">
+            <div class="icon-box"><i class="fa-regular fa-credit-card"></i></div>
+            <span>Cartões</span>
+          </button>
+          <button class="action-btn" onclick="switchTab('tab-services')">
+            <div class="icon-box"><i class="fa-solid fa-grip"></i></div>
+            <span>Serviços</span>
+          </button>
+        </div>
+
+        <div class="section-title">
+          <h4>Últimas movimentações</h4>
+          <button class="link-inline" onclick="switchTab('tab-statement')">Tudo</button>
+        </div>
+        <div id="home-transactions" class="transaction-list"></div>
+      </main>
+
+      <main id="tab-pix" class="tab-content">
+        <h3 class="page-title">Pix & Pagamentos</h3>
+        <div class="filter-bar scrollable-filters">
+          <button class="pix-mode-btn active" data-mode="key" onclick="setPixMode('key')">Chave Pix</button>
+          <button class="pix-mode-btn" data-mode="qr" onclick="setPixMode('qr')">QR Code</button>
+          <button class="pix-mode-btn" data-mode="boleto" onclick="setPixMode('boleto')">Boleto</button>
+        </div>
+        <div id="pix-panel-key" class="card-panel">
+          <h4>Simular envio por chave</h4>
+          <p class="muted small">Demonstração: nenhum Pix será enviado ou registrado como real.</p>
+          <form id="pix-form" class="form-stack">
+            <div class="input-group">
+              <label for="pix-key-type">Tipo de chave</label>
+              <select id="pix-key-type" class="select-input">
+                <option value="CPF">CPF</option>
+                <option value="CNPJ">CNPJ</option>
+                <option value="E-mail">E-mail</option>
+                <option value="Celular">Celular</option>
+                <option value="Aleatória">Chave aleatória</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="pix-key">Chave Pix</label>
+              <input type="text" id="pix-key" placeholder="Digite a chave selecionada" required />
+            </div>
+            <div class="input-group">
+              <label for="pix-receiver">Nome do recebedor</label>
+              <input type="text" id="pix-receiver" placeholder="Ex: Marina Silva" required />
+            </div>
+            <div class="input-group">
+              <label for="pix-amount">Valor (R$)</label>
+              <div class="currency-input-wrap">
+                <input type="text" id="pix-amount" inputmode="numeric" autocomplete="off" placeholder="0,00" aria-describedby="pix-amount-hint" required />
+                <div class="currency-stepper" aria-label="Ajustar valor em reais">
+                  <button type="button" data-pix-amount-step="100" aria-label="Aumentar valor em um real"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+                  <button type="button" data-pix-amount-step="-100" aria-label="Diminuir valor em um real"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <span id="pix-amount-hint" class="input-hint">Digite os números; os dois últimos são os centavos. Ex.: 20000 = R$ 200,00.</span>
+            </div>
+            <button type="submit" class="btn-primary">Revisar simulação</button>
+          </form>
+        </div>
+        <div id="pix-panel-qr" class="card-panel hidden">
+          <h4>Simular pagamento com QR Code</h4>
+          <div class="qr-box">
+            <div class="qr-frame">
+              <i class="fa-solid fa-qrcode"></i>
+              <span>Leitura de câmera indisponível na demonstração</span>
+            </div>
+            <div class="input-group">
+              <label for="qr-payload">Código Pix Copia e Cola</label>
+              <input type="text" id="qr-payload" placeholder="Código fictício para demonstração" required />
+            </div>
+            <div class="input-group">
+              <label for="qr-amount">Valor (R$)</label>
+              <input type="number" id="qr-amount" step="0.01" min="0.01" placeholder="Ex: 75.00" required />
+            </div>
+            <button type="button" class="btn-primary" onclick="payQrCode()">Revisar simulação</button>
+          </div>
+        </div>
+        <div id="pix-panel-boleto" class="card-panel hidden">
+          <h4>Simular pagamento de boleto</h4>
+          <div class="form-stack">
+            <div class="input-group">
+              <label for="boleto-code">Linha digitável</label>
+              <input type="text" id="boleto-code" placeholder="Código fictício para demonstração" required />
+            </div>
+            <div class="input-group">
+              <label for="boleto-amount">Valor do boleto (R$)</label>
+              <input type="number" id="boleto-amount" step="0.01" min="0.01" placeholder="Ex: 249.90" required />
+            </div>
+            <button type="button" class="btn-primary" onclick="payBoleto()">Revisar simulação</button>
+          </div>
+        </div>
+        <div class="card-panel receive-pix-card">
+          <h4><i class="fa-solid fa-arrow-down-to-line"></i> Receber Pix</h4>
+          <p class="muted small">Chave fictícia para a interface. Não recebe pagamentos.</p>
+          <div class="demo-key-row">
+            <code id="demo-pix-key">gustavo@nexus.demo</code>
+            <button type="button" class="icon-btn" onclick="copyDemoPixKey()" aria-label="Copiar chave fictícia"><i class="fa-regular fa-copy"></i></button>
+          </div>
+          <span class="status-pill ok">Chave de demonstração</span>
+        </div>
+      </main>
+
+      <main id="tab-invest" class="tab-content">
+        <div class="row-between" style="margin-bottom: 14px;">
+          <h3 class="page-title" style="margin: 0;">Investimentos</h3>
+          <div class="period-switch">
+            <button type="button" class="period-btn" data-period="1d" onclick="setInvestPeriod('1d')">1D</button>
+            <button type="button" class="period-btn active" data-period="7d" onclick="setInvestPeriod('7d')">7D</button>
+            <button type="button" class="period-btn" data-period="30d" onclick="setInvestPeriod('30d')">30D</button>
+          </div>
+        </div>
+        <p class="demo-invest-note"><i class="fa-solid fa-circle-info"></i> Ativos, preços e rentabilidade são fictícios. Nenhuma aplicação ou recomendação real.</p>
+        <div class="balance-card invest-hero">
+          <div class="balance-top">
+            <span class="label">Patrimônio demonstrativo</span>
+            <span id="portfolio-delta-badge" class="chip">+4,82%</span>
+          </div>
+          <h3 id="invest-total">R$ 0,00</h3>
+          <div id="portfolio-chart-wrap" class="chart-box"></div>
+        </div>
+        <div class="filter-bar scrollable-filters">
+          <button class="invest-filter active" data-cat="all">Todos</button>
+          <button class="invest-filter" data-cat="rf">CDB / CDI</button>
+          <button class="invest-filter" data-cat="acoes">Ações</button>
+          <button class="invest-filter" data-cat="etf">ETFs</button>
+          <button class="invest-filter" data-cat="cripto">Cripto</button>
+        </div>
+        <div id="invest-catalog" class="invest-grid"></div>
+        <div class="section-title" style="margin-top: 22px;">
+          <h4>Carteira demonstrativa</h4>
+        </div>
+        <div id="my-portfolio" class="transaction-list"></div>
+        <button type="button" class="fab-dollar" onclick="openInvestSheet()" title="Categorias e simulador">
+          <i class="fa-solid fa-dollar-sign"></i>
+        </button>
+      </main>
+
+      <main id="tab-cards" class="tab-content">
+        <h3 class="page-title">Cartões</h3>
+        <div class="virtual-card" id="virtual-card-ui">
+          <div class="vc-top">
+            <div class="vc-brand">
+              <span class="vc-brand-mark">N</span>
+              <span class="vc-brand-type"><strong>NEXUS BANK</strong><small>NEXUS BLACK</small></span>
+            </div>
+            <span id="card-status-badge" class="status-pill ok">Ativo</span>
+          </div>
+          <div class="vc-number">••••&nbsp;••••&nbsp;••••&nbsp;8842</div>
+          <div class="vc-bottom">
+            <div class="vc-holder">
+              <span class="muted small">TITULAR</span>
+              <strong>GUSTAVO INÁCIO</strong>
+              <span class="vc-expiry">VALIDADE 09/30</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-panel">
+          <div class="card-limit-summary">
+            <div><span class="muted small">Limite total</span><strong id="card-total-limit">R$ 6.500,00</strong></div>
+            <div><span class="muted small">Utilizado</span><strong id="card-used-limit">R$ 0,00</strong></div>
+            <div><span class="muted small">Disponível</span><strong id="card-available-limit">R$ 5.215,10</strong></div>
+          </div>
+          <div class="limit-track"><span id="card-limit-progress"></span></div>
+          <p class="muted small card-demo-caption">Limites e compras fictícios para apresentação do protótipo.</p>
+          <div class="invoice-row">
+            <div><span class="muted small">Fatura demonstrativa</span><strong id="card-invoice-total">R$ 0,00</strong></div>
+            <div><span class="muted small">Próximo vencimento</span><strong>10 jan</strong></div>
+          </div>
+        </div>
+        <div class="card-panel">
+          <div class="row-between gap-12">
+            <div>
+              <strong id="card-lock-title">Bloquear cartão temporariamente</strong>
+              <p class="muted small">Altera apenas o estado visual deste cartão fictício</p>
+            </div>
+            <button type="button" id="card-lock-btn" class="lock-action-btn" onclick="openCardLockConfirm()">
+              <i class="fa-solid fa-lock"></i>
+              <span>Bloquear</span>
+            </button>
+          </div>
+          <div class="input-group" style="margin-top: 18px;">
+            <label for="card-limit-range">Limite mensal: <strong id="card-limit-label">R$ 6.500,00</strong></label>
+            <input type="range" id="card-limit-range" min="1000" max="25000" step="500" value="6500" />
+          </div>
+        </div>
+      </main>
+
+      <main id="tab-services" class="tab-content">
+        <h3 class="page-title">Serviços & Simuladores</h3>
+        <div class="filter-bar scrollable-filters">
+          <button class="svc-tab active" data-svc="loan" onclick="selectService('loan')">Empréstimo</button>
+          <button class="svc-tab" data-svc="consorcio" onclick="selectService('consorcio')">Consórcio</button>
+          <button class="svc-tab" data-svc="caixinha" onclick="selectService('caixinha')">Caixinhas</button>
+          <button class="svc-tab" data-svc="recarga" onclick="selectService('recarga')">Recarga</button>
+          <button class="svc-tab" data-svc="seguro" onclick="selectService('seguro')">Seguros</button>
+        </div>
+        <div class="card-panel">
+          <h4 id="svc-title">Simulador de Empréstimo Pessoal</h4>
+          <p id="svc-subtitle" class="muted small" style="margin-bottom: 12px;"></p>
+          <div class="input-group">
+            <label id="svc-amount-label" for="svc-amount">Valor (R$)</label>
+            <input type="number" id="svc-amount" step="10" min="10" value="5000" oninput="renderServiceSimulation()" />
+          </div>
+          <div id="svc-term-group" class="input-group" style="margin-top: 12px;">
+            <label id="svc-term-label" for="svc-term">Prazo / Parcelas</label>
+            <select id="svc-term" class="select-input" onchange="renderServiceSimulation()"></select>
+          </div>
+          <div id="svc-sim-box" class="sim-card"></div>
+          <button type="button" id="svc-action-btn" class="btn-primary" style="margin-top: 14px;" onclick="executeServiceAction()">
+            Confirmar
+          </button>
+        </div>
+        <section class="card-panel goal-module">
+          <div class="section-title">
+            <div><h4>Objetivos demonstrativos</h4><p class="muted small">Crie metas e acompanhe seu progresso.</p></div>
+          </div>
+          <form id="goal-form" class="form-stack">
+            <div class="input-group">
+              <label for="goal-name">Nome do objetivo</label>
+              <input id="goal-name" type="text" maxlength="60" placeholder="Ex.: Minha viagem" required />
+            </div>
+            <div class="goal-form-row">
+              <div class="input-group">
+                <label for="goal-target">Valor da meta (R$)</label>
+                <input id="goal-target" type="number" min="1" step="0.01" placeholder="15000,00" required />
+              </div>
+              <div class="input-group">
+                <label for="goal-deadline">Prazo (opcional)</label>
+                <input id="goal-deadline" type="date" />
+              </div>
+            </div>
+            <button type="submit" class="btn-secondary">Criar objetivo</button>
+          </form>
+          <div id="goal-list" class="goal-list"></div>
+        </section>
+      </main>
+
+      <main id="tab-statement" class="tab-content">
+        <h3 class="page-title">Extrato completo</h3>
+        <div class="filter-bar">
+          <button class="tx-filter active" data-type="all">Todos</button>
+          <button class="tx-filter" data-type="in">Entradas</button>
+          <button class="tx-filter" data-type="out">Saídas</button>
+        </div>
+        <div class="statement-tools card-panel">
+          <label class="input-group"><span>Pesquisar</span><input id="statement-search" type="search" placeholder="Descrição ou identificador" /></label>
+          <div class="statement-filter-row">
+            <label class="input-group"><span>Categoria</span>
+              <select id="statement-category" class="select-input">
+                <option value="all">Todas</option><option>Pix</option><option>Contas</option><option>Compras</option><option>Transporte</option><option>Cartões</option><option>Investimentos</option><option>Caixinhas</option><option>Serviços</option><option>Outros</option>
+              </select>
+            </label>
+            <label class="input-group"><span>Ordenar</span>
+              <select id="statement-sort" class="select-input"><option value="date-desc">Mais recentes</option><option value="date-asc">Mais antigas</option><option value="amount-desc">Maior valor</option><option value="amount-asc">Menor valor</option></select>
+            </label>
+          </div>
+          <div class="statement-filter-row">
+            <label class="input-group"><span>De</span><input id="statement-from" type="date" /></label>
+            <label class="input-group"><span>Até</span><input id="statement-to" type="date" /></label>
+          </div>
+          <div class="statement-export">
+            <button type="button" class="btn-secondary" id="export-csv-btn">Exportar CSV</button>
+            <button type="button" class="btn-secondary" id="export-print-btn">Imprimir / PDF</button>
+          </div>
+        </div>
+        <div id="statement-list" class="transaction-list"></div>
+        <button type="button" id="statement-more-btn" class="btn-secondary hidden">Carregar mais movimentações</button>
+      </main>
+
+      <main id="tab-profile" class="tab-content">
+        <div class="profile-hero">
+          <div class="profile-avatar">GN</div>
+          <div><h3 id="profile-name">Gustavo Inácio</h3><span id="profile-mode" class="muted small">Modo demonstração local</span></div>
+        </div>
+        <div class="card-panel profile-details">
+          <span class="muted small">DADOS DA CONTA</span>
+          <div><span>CPF</span><strong>•••.•••.•••-••</strong></div>
+          <div><span>Agência</span><strong>0001</strong></div>
+          <div><span>Conta</span><strong>48291-0</strong></div>
+          <div><span>E-mail</span><strong id="profile-email">gustavo@exemplo.test</strong></div>
+        </div>
+        <div class="card-panel profile-menu">
+          <button type="button" onclick="showToast('Configuração disponível apenas como demonstração.')"><i class="fa-solid fa-shield-halved"></i><span>Segurança e privacidade</span><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" onclick="openNotifications()"><i class="fa-regular fa-bell"></i><span>Notificações</span><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" onclick="showToast('Central de ajuda demonstrativa: nenhum atendimento conectado.')"><i class="fa-regular fa-circle-question"></i><span>Ajuda e suporte</span><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" onclick="logoutDemo()"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sair da demonstração</span><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <p class="muted small profile-disclaimer">Este protótipo não é uma instituição financeira e não se conecta a sistemas bancários. As operações são demonstrativas.</p>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-target="tab-home" onclick="switchTab('tab-home')"><i class="fa-solid fa-house"></i><span>Início</span></button>
+        <button class="nav-item" data-target="tab-pix" onclick="switchTab('tab-pix')"><i class="fa-brands fa-pix"></i><span>Pix</span></button>
+        <button class="nav-item" data-target="tab-invest" onclick="switchTab('tab-invest')"><i class="fa-solid fa-chart-line"></i><span>Investir</span></button>
+        <button class="nav-item" data-target="tab-cards" onclick="switchTab('tab-cards')"><i class="fa-regular fa-credit-card"></i><span>Cartões</span></button>
+        <button class="nav-item" data-target="tab-services" onclick="switchTab('tab-services')"><i class="fa-solid fa-grip"></i><span>Serviços</span></button>
+      </nav>
+    </section>
+  </div>
+
+  <div id="notifications-modal" class="modal-backdrop hidden" onclick="closeNotifications(event)">
+    <section class="modal-card notifications-card" role="dialog" aria-modal="true" aria-labelledby="notifications-title" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div><strong id="notifications-title">Notificações</strong><p class="muted small">Avisos fictícios para demonstração</p></div>
+        <button type="button" class="icon-btn" onclick="closeNotifications()" aria-label="Fechar notificações"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="notification-list" class="notification-list"></div>
+      <button type="button" id="mark-notifications-read" class="btn-secondary">Marcar todas como lidas</button>
+    </section>
+  </div>
+
+  <div id="invest-sheet" class="modal-backdrop sheet-backdrop hidden" onclick="closeInvestSheet(event)">
+    <div class="sheet-card" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <div><strong>Categorias & Atalhos ($)</strong><p class="muted small">Troque a classe de ativos ou abra simulações</p></div>
+        <button type="button" class="icon-btn" onclick="closeInvestSheet()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="sheet-grid">
+        <button type="button" class="sheet-option" onclick="pickCategoryFromSheet('all')">Todos os ativos</button>
+        <button type="button" class="sheet-option" onclick="pickCategoryFromSheet('rf')">CDB / CDI</button>
+        <button type="button" class="sheet-option" onclick="pickCategoryFromSheet('acoes')">Ações B3</button>
+        <button type="button" class="sheet-option" onclick="pickCategoryFromSheet('etf')">ETFs</button>
+        <button type="button" class="sheet-option" onclick="pickCategoryFromSheet('cripto')">Cripto</button>
+        <button type="button" class="sheet-option accent" onclick="closeInvestSheet(); switchTab('tab-services');">Simular serviços</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="card-confirm-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div><strong id="card-confirm-title">Bloquear cartão?</strong><p id="card-confirm-desc" class="muted small"></p></div>
+        <button type="button" class="icon-btn" onclick="closeCardLockConfirm()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeCardLockConfirm()">Cancelar</button>
+        <button type="button" id="card-confirm-btn" class="btn-danger" onclick="confirmCardLockToggle()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="invest-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div><strong id="invest-modal-title">Aplicar</strong><p id="invest-modal-sub" class="muted small"></p></div>
+        <button type="button" class="icon-btn" onclick="closeInvestModal()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="input-group">
+        <label for="invest-amount-input">Valor desejado (R$)</label>
+        <input type="number" id="invest-amount-input" step="0.01" min="1" placeholder="Ex: 250,00" />
+      </div>
+      <div class="quick-chips">
+        <button type="button" class="chip-btn" onclick="setInvestAmount(50)">R$ 50</button>
+        <button type="button" class="chip-btn" onclick="setInvestAmount(100)">R$ 100</button>
+        <button type="button" class="chip-btn" onclick="setInvestAmount(500)">R$ 500</button>
+        <button type="button" class="chip-btn" onclick="setInvestMax()">Tudo</button>
+      </div>
+      <p id="invest-modal-preview" class="muted small" style="margin-top: 10px;"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="closeInvestModal()">Cancelar</button>
+        <button type="button" class="btn-primary" onclick="confirmInvestAmount()">Revisar simulação</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="operation-review-modal" class="modal-backdrop hidden">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="operation-review-title">
+      <div class="modal-header"><div><strong id="operation-review-title">Revisar operação</strong><p id="operation-review-description" class="muted small"></p></div><button type="button" class="icon-btn" onclick="closeOperationReview()" aria-label="Cancelar"><i class="fa-solid fa-xmark"></i></button></div>
+      <p id="operation-review-reference" class="muted small"></p>
+      <p class="demo-notice"><i class="fa-solid fa-flask"></i><span>Esta é uma simulação local/educacional. Nenhum pagamento bancário real será enviado.</span></p>
+      <div class="modal-actions"><button type="button" class="btn-secondary" onclick="closeOperationReview()">Cancelar</button><button type="button" id="operation-review-confirm" class="btn-primary" onclick="confirmReviewedOperation()">Confirmar simulação</button></div>
+    </section>
+  </div>
+
+  <div id="receipt-modal" class="modal-backdrop hidden">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="receipt-heading">
+      <div class="receipt-mark"><i class="fa-solid fa-check"></i></div>
+      <div class="modal-header"><div><strong id="receipt-heading">Comprovante demonstrativo</strong><p class="muted small">Operação simulada, sem liquidação bancária.</p></div><button type="button" class="icon-btn" onclick="closeReceipt()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="receipt-details"><strong id="receipt-title"></strong><strong id="receipt-amount"></strong><span id="receipt-date" class="muted small"></span><span class="muted small">Identificador</span><code id="receipt-reference"></code></div>
+      <button type="button" class="btn-secondary" onclick="closeReceipt()">Concluído</button>
+    </section>
+  </div>
+
+  <div id="transaction-details-modal" class="modal-backdrop hidden">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="transaction-details-heading">
+      <div class="modal-header"><div><strong id="transaction-details-heading">Detalhes demonstrativos</strong><p id="transaction-details-status" class="muted small"></p></div><button type="button" class="icon-btn" onclick="closeTransactionDetails()" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="transaction-details-body" class="receipt-details"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
