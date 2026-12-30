@@ -13,7 +13,14 @@ A ideia aqui foi criar uma experiência fluida e realista de um app financeiro, 
 
 No terminal (PowerShell), basta instalar as dependências, rodar a checagem e subir a pasta `www`"deixei na raiz também":
 
-```powershell
+`powershell
 npm install
 npm run check
-npx serve www
+npx serve www`
+
+--
+
+## caso queira ver pela vercel de forma mais simples
+
+https://nexus-fawn-omega.vercel.app/
+
